@@ -1,0 +1,27 @@
+[package]
+name = "netvarta"
+version = "1.0.0"
+description = "NetVarta – виявлення мережевих атак у реальному часі"
+authors = ["Group 2, KI-61mp"]
+edition = "2021"
+rust-version = "1.93"
+
+[lib]
+name = "netvarta_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

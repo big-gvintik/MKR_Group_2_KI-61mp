@@ -1,0 +1,67 @@
+# NetVarta: тести + інсталятори для Windows x64 і macOS ARM.
+#   * вручну: Actions → NetVarta → Run workflow (прапорець release створює чернетку релізу);
+#   * тег netvarta-v1.0.0: те саме з чернеткою релізу (працює з будь-якої гілки).
+name: NetVarta
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Створити чернетку релізу
+        type: boolean
+        default: false
+  push:
+    tags: ["netvarta-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest, bundle: nsis, file: "nsis/*.exe" }
+          - { name: macos-arm64, os: macos-14, bundle: dmg, file: "dmg/*.dmg" }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cargo test --release
+        working-directory: app/src-tauri
+      - run: npx tauri build --bundles ${{ matrix.bundle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetVarta-${{ matrix.name }}
+          path: app/src-tauri/target/release/bundle/${{ matrix.file }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/') || inputs.release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - name: Чернетка релізу
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version app/src-tauri/tauri.conf.json)
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          gh release create "netvarta-v$version" dist/* --draft --target "$GITHUB_SHA" \
+            --title "NetVarta $version" --notes-file app/RELEASE_NOTES.md

@@ -1,0 +1,5 @@
+models/** -text
+*.ipynb text eol=lf
+app/src-tauri/assets/*.bin binary
+*.icns binary
+*.ico binary

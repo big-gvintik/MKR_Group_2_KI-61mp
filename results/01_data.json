@@ -1,0 +1,231 @@
+{
+ "n_files": 8,
+ "csv_gb": 1.1204792018979788,
+ "n_raw": 3119345,
+ "n_cols_raw": 85,
+ "t_csv": 7.791989088058472,
+ "n_nonempty": 2830743,
+ "n_bad": 2867,
+ "n_dup": 199,
+ "n_clean": 2827677,
+ "n_const": 8,
+ "const": [
+  "bwd_psh_flags",
+  "bwd_urg_flags",
+  "fwd_avg_bytes_bulk",
+  "fwd_avg_packets_bulk",
+  "fwd_avg_bulk_rate",
+  "bwd_avg_bytes_bulk",
+  "bwd_avg_packets_bulk",
+  "bwd_avg_bulk_rate"
+ ],
+ "n_features": 69,
+ "t_write": 197.07263469696045,
+ "pq_mb": 353.241810798645,
+ "csv_mb": 1147.3707027435303,
+ "t_csv_group": 6.966517925262451,
+ "t_pq_group": 0.7011685371398926,
+ "t_pq_friday": 0.4531373977661133,
+ "class_counts": {
+  "BENIGN": 2271122,
+  "DoS": 251711,
+  "DDoS": 128025,
+  "PortScan": 158804,
+  "BruteForce": 13832,
+  "WebAttack": 2180,
+  "Bot": 1956,
+  "Other": 47
+ },
+ "raw_counts": [
+  [
+   "BENIGN",
+   "BENIGN",
+   2271122
+  ],
+  [
+   "DoS Hulk",
+   "DoS",
+   230123
+  ],
+  [
+   "PortScan",
+   "PortScan",
+   158804
+  ],
+  [
+   "DDoS",
+   "DDoS",
+   128025
+  ],
+  [
+   "DoS GoldenEye",
+   "DoS",
+   10293
+  ],
+  [
+   "FTP-Patator",
+   "BruteForce",
+   7935
+  ],
+  [
+   "SSH-Patator",
+   "BruteForce",
+   5897
+  ],
+  [
+   "DoS slowloris",
+   "DoS",
+   5796
+  ],
+  [
+   "DoS Slowhttptest",
+   "DoS",
+   5499
+  ],
+  [
+   "Bot",
+   "Bot",
+   1956
+  ],
+  [
+   "Web Attack - Brute Force",
+   "WebAttack",
+   1507
+  ],
+  [
+   "Web Attack - XSS",
+   "WebAttack",
+   652
+  ],
+  [
+   "Infiltration",
+   "Other",
+   36
+  ],
+  [
+   "Web Attack - Sql Injection",
+   "WebAttack",
+   21
+  ],
+  [
+   "Heartbleed",
+   "Other",
+   11
+  ]
+ ],
+ "by_day": {
+  "Monday": {
+   "BENIGN": 529450,
+   "DoS": 0,
+   "DDoS": 0,
+   "PortScan": 0,
+   "BruteForce": 0,
+   "WebAttack": 0,
+   "Bot": 0,
+   "Other": 0
+  },
+  "Tuesday": {
+   "BENIGN": 431809,
+   "DoS": 0,
+   "DDoS": 0,
+   "PortScan": 0,
+   "BruteForce": 13832,
+   "WebAttack": 0,
+   "Bot": 0,
+   "Other": 0
+  },
+  "Wednesday": {
+   "BENIGN": 439668,
+   "DoS": 251711,
+   "DDoS": 0,
+   "PortScan": 0,
+   "BruteForce": 0,
+   "WebAttack": 0,
+   "Bot": 0,
+   "Other": 11
+  },
+  "Thursday": {
+   "BENIGN": 456267,
+   "DoS": 0,
+   "DDoS": 0,
+   "PortScan": 0,
+   "BruteForce": 0,
+   "WebAttack": 2180,
+   "Bot": 0,
+   "Other": 36
+  },
+  "Friday": {
+   "BENIGN": 413928,
+   "DoS": 0,
+   "DDoS": 128025,
+   "PortScan": 158804,
+   "BruteForce": 0,
+   "WebAttack": 0,
+   "Bot": 1956,
+   "Other": 0
+  }
+ },
+ "n_high_corr_pairs": 48,
+ "top_attack_pairs": [
+  [
+   "Bot",
+   "192.168.10.15",
+   "205.174.165.73",
+   366
+  ],
+  [
+   "Bot",
+   "192.168.10.8",
+   "205.174.165.73",
+   271
+  ],
+  [
+   "BruteForce",
+   "172.16.0.1",
+   "192.168.10.50",
+   13832
+  ],
+  [
+   "DDoS",
+   "172.16.0.1",
+   "192.168.10.50",
+   128022
+  ],
+  [
+   "DDoS",
+   "192.168.10.50",
+   "172.16.0.1",
+   3
+  ],
+  [
+   "DoS",
+   "172.16.0.1",
+   "192.168.10.50",
+   251711
+  ],
+  [
+   "Other",
+   "192.168.10.8",
+   "205.174.165.73",
+   36
+  ],
+  [
+   "Other",
+   "172.16.0.1",
+   "192.168.10.51",
+   11
+  ],
+  [
+   "PortScan",
+   "172.16.0.1",
+   "192.168.10.50",
+   158804
+  ],
+  [
+   "WebAttack",
+   "172.16.0.1",
+   "192.168.10.50",
+   2180
+  ]
+ ]
+}

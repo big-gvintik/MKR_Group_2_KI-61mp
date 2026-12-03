@@ -1,0 +1,214 @@
+{
+ "stream_mix": {
+  "BENIGN": 182673,
+  "DoS": 26481,
+  "DDoS": 13451,
+  "PortScan": 16972,
+  "BruteForce": 1467,
+  "WebAttack": 222,
+  "Bot": 174,
+  "Other": 5
+ },
+ "files_n": 40000,
+ "files_batches": 8,
+ "files_alerts": 9872,
+ "files_acc": 0.9969,
+ "live_sent": 241445,
+ "live_rate": 2332.24691825815,
+ "live_batches": 40,
+ "live_processed": 241445,
+ "lat_median": 3228.147216796875,
+ "lat_p95": 4972.071789550776,
+ "live_acc": 0.9969392615295409,
+ "live_alerts": 59382,
+ "alert_matrix": {
+  "BENIGN": {
+   "Bot": 136,
+   "BruteForce": 26,
+   "DDoS": 7,
+   "DoS": 388,
+   "Other": 0,
+   "PortScan": 104,
+   "WebAttack": 9
+  },
+  "Bot": {
+   "Bot": 170,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Other": 0,
+   "PortScan": 0,
+   "WebAttack": 0
+  },
+  "BruteForce": {
+   "Bot": 0,
+   "BruteForce": 1461,
+   "DDoS": 0,
+   "DoS": 0,
+   "Other": 0,
+   "PortScan": 0,
+   "WebAttack": 0
+  },
+  "DDoS": {
+   "Bot": 0,
+   "BruteForce": 0,
+   "DDoS": 13448,
+   "DoS": 0,
+   "Other": 0,
+   "PortScan": 0,
+   "WebAttack": 0
+  },
+  "DoS": {
+   "Bot": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 26450,
+   "Other": 0,
+   "PortScan": 0,
+   "WebAttack": 1
+  },
+  "Other": {
+   "Bot": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Other": 3,
+   "PortScan": 0,
+   "WebAttack": 0
+  },
+  "PortScan": {
+   "Bot": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 7,
+   "Other": 0,
+   "PortScan": 16963,
+   "WebAttack": 1
+  },
+  "WebAttack": {
+   "Bot": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Other": 0,
+   "PortScan": 0,
+   "WebAttack": 208
+  }
+ },
+ "top_alerts": [
+  [
+   "DoS",
+   "172.16.0.1",
+   "192.168.10.50",
+   26457,
+   0.992
+  ],
+  [
+   "PortScan",
+   "172.16.0.1",
+   "192.168.10.50",
+   16966,
+   0.999
+  ],
+  [
+   "DDoS",
+   "172.16.0.1",
+   "192.168.10.50",
+   13448,
+   1.0
+  ],
+  [
+   "BruteForce",
+   "172.16.0.1",
+   "192.168.10.50",
+   1461,
+   0.976
+  ],
+  [
+   "WebAttack",
+   "172.16.0.1",
+   "192.168.10.50",
+   210,
+   0.974
+  ],
+  [
+   "PortScan",
+   "172.16.0.1",
+   "192.168.10.51",
+   101,
+   0.999
+  ],
+  [
+   "Bot",
+   "192.168.10.8",
+   "205.174.165.73",
+   57,
+   0.976
+  ],
+  [
+   "Bot",
+   "192.168.10.15",
+   "205.174.165.73",
+   55,
+   0.98
+  ],
+  [
+   "Bot",
+   "192.168.10.5",
+   "205.174.165.73",
+   35,
+   0.985
+  ],
+  [
+   "Bot",
+   "192.168.10.14",
+   "205.174.165.73",
+   27,
+   0.982
+  ]
+ ],
+ "false_alarms": 670,
+ "bench": [
+  {
+   "cores": 1,
+   "mode": "foreachBatch",
+   "rows": 241445,
+   "batches": 10,
+   "seconds": 39.259,
+   "rows_per_s": 6150.055,
+   "median_batch_rps": 6698.553,
+   "speedup": 1.0
+  },
+  {
+   "cores": 2,
+   "mode": "foreachBatch",
+   "rows": 241445,
+   "batches": 10,
+   "seconds": 23.946,
+   "rows_per_s": 10082.895,
+   "median_batch_rps": 10615.287,
+   "speedup": 1.639
+  },
+  {
+   "cores": 4,
+   "mode": "foreachBatch",
+   "rows": 241445,
+   "batches": 10,
+   "seconds": 17.755,
+   "rows_per_s": 13598.705,
+   "median_batch_rps": 13668.125,
+   "speedup": 2.211
+  },
+  {
+   "cores": 8,
+   "mode": "foreachBatch",
+   "rows": 241445,
+   "batches": 10,
+   "seconds": 18.866,
+   "rows_per_s": 12797.89,
+   "median_batch_rps": 13067.956,
+   "speedup": 2.081
+  }
+ ],
+ "bench_naive": 3378.5069614496606
+}

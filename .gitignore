@@ -1,0 +1,7 @@
+data/
+spark-warehouse/
+checkpoints/
+**/.ipynb_checkpoints/
+__pycache__/
+*.zip
+~$*

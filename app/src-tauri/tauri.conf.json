@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NetVarta",
+  "version": "1.0.0",
+  "identifier": "ua.group2.netvarta",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      { "title": "NetVarta", "width": 1280, "height": 820, "minWidth": 900, "minHeight": 620, "center": true, "backgroundColor": "#0b0f14" }
+    ],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg", "app"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Utility",
+    "copyright": "Group 2, КІ-61мп",
+    "shortDescription": "Виявлення мережевих атак",
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["Ukrainian", "English"], "displayLanguageSelector": false } },
+    "macOS": { "minimumSystemVersion": "13.3", "signingIdentity": "-" }
+  }
+}

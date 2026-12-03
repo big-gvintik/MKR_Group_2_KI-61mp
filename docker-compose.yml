@@ -1,0 +1,30 @@
+# Запуск: docker compose up -d   ->  Jupyter на http://localhost:8888 (токен: docker logs mkr-spark), Kafka на kafka:9092
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: mkr-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_NUM_PARTITIONS: 4
+      KAFKA_HEAP_OPTS: "-Xmx512m -Xms512m"
+    ports: ["127.0.0.1:9092:9092"]
+  spark:
+    build: .
+    image: mkr-ids-spark
+    container_name: mkr-spark
+    depends_on: [kafka]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+    ports: ["127.0.0.1:8888:8888", "127.0.0.1:4040:4040"]
+    volumes:
+      - .:/home/jovyan/work
+      - ivy-cache:/home/jovyan/.ivy2
+volumes:
+  ivy-cache:
